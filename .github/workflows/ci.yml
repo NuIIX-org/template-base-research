@@ -1,0 +1,51 @@
+name: Research CI Hygiene
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+jobs:
+  hygiene-and-secrets:
+    name: "Gitleaks & Config Validation"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Validate YAML and JSON files
+        run: |
+          python3 - <<'EOF'
+          import json
+          import pathlib
+          import sys
+
+          for p in pathlib.Path(".").rglob("*.json"):
+              if ".git" in p.parts:
+                  continue
+              json.loads(p.read_text(encoding="utf-8"))
+              print(f"JSON OK: {p}")
+          EOF
+          ruby -ryaml -e '
+            Dir.glob("**/*.{yml,yaml}").each do |f|
+              YAML.safe_load(File.read(f))
+              puts "YAML OK: #{f}"
+            end
+          '
+
+      - name: Gitleaks secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,9 @@
+# Design Notes (`docs/DESIGN.md`)
+
+## 1. Goal & Hypothesis
+State what `<PROJECT_NAME>` explores or automates.
+
+## 2. Inputs, Outputs & Constraints
+- **Inputs:** ...
+- **Outputs:** ...
+- **Constraints:** ...
