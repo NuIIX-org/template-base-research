@@ -1,6 +1,10 @@
 # <PROJECT_NAME>
 
-> Lightweight R&D, tooling, parser, or prototype repository.
+[![Research CI Hygiene](https://github.com/NuIIX-org/template-base-research/actions/workflows/ci.yml/badge.svg)](https://github.com/NuIIX-org/template-base-research/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/NuIIX-org/template-base-research/actions/workflows/codeql.yml/badge.svg)](https://github.com/NuIIX-org/template-base-research/actions/workflows/codeql.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
+> Lightweight R&D, tooling, parser, or prototype repository with ADR scaffolding, Markdown/Gitleaks hygiene, and `CodeQL`.
 
 ---
 
